@@ -7,8 +7,8 @@ class Solution:
         dist = [[-1] * n for _ in range(m)]
         queue = deque()
 
-        for r in range (m):
-            for c in range (n):
+        for r in range(m):
+            for c in range(n):
                 if mat[r][c] == 0:
                     dist[r][c] = 0
                     queue.append((r, c))
