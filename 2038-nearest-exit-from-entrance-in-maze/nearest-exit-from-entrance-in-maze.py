@@ -18,9 +18,9 @@ class Solution:
                 if (0 <= nr < m and 0 <= nc < n
                         and (nr, nc) not in visited
                         and maze[nr][nc] == '.'):
-                        if nr == 0 or nr == m - 1 or nc == 0 or nc == n - 1:
-                            return steps + 1
-                        visited.add((nr, nc))
-                        queue.append((nr, nc, steps + 1))
+                    if nr == 0 or nr == m - 1 or nc == 0 or nc == n - 1:
+                        return steps + 1
+                    visited.add((nr, nc))
+                    queue.append((nr, nc, steps + 1))
 
         return -1        
