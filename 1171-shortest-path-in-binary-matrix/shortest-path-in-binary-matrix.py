@@ -7,7 +7,7 @@ class Solution:
         if grid[0][0] == 1 or grid[n - 1][n - 1] == 1:
             return -1
         
-        queue = deque([(0, 0, 1)]) # (row, col, cell)
+        queue = deque([(0, 0, 1)]) # (row, col, cells)
         visited = {(0, 0)} # (row, col)
 
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1),
