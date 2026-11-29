@@ -8,11 +8,11 @@ class Solution:
         queue = deque()
         fresh = 0
 
-        for i in range(m):
-            for j in range(n):
-                if grid[i][j] == 2:
-                    queue.append((i, j))
-                if grid[i][j] == 1:
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == 2:
+                    queue.append((r, c))
+                elif grid[r][c] == 1:
                     fresh += 1
 
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
