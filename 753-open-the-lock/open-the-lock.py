@@ -6,7 +6,7 @@ class Solution:
         if "0000" in visited:
             return -1
 
-        queue = deque([("0000", 0)]) # (digits, steps)
+        queue = deque([("0000", 0)]) # (state, steps)
 
         visited.add("0000")
 
