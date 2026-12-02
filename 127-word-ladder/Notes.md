@@ -1,1 +1,1 @@
-<h2>word-ladder Notes</h2><hr>[ Time taken: 3m 30s ]
+<h2>word-ladder Notes</h2><hr>[ Time taken: 2m 53s ]
