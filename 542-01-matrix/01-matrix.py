@@ -5,7 +5,7 @@ class Solution:
         m = len(mat)
         n = len(mat[0])
 
-        dist = [[-1] * n for _ in range(m)]
+        dist = [[-1] * n for _ in range (m)]
 
         queue = deque()
 
@@ -14,7 +14,7 @@ class Solution:
                 if mat[r][c] == 0:
                     dist[r][c] = 0
                     queue.append((r, c))
-
+    
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
         while queue:
@@ -24,8 +24,8 @@ class Solution:
                 nc = c + dc
                 if (0 <= nr < m and 0 <= nc < n
                         and dist[nr][nc] == -1):
-                    dist[nr][nc] = dist[r][c] + 1
-                    queue.append((nr, nc))
-
+                        dist[nr][nc] = dist[r][c] + 1
+                        queue.append((nr, nc))
+                        
         return dist
         
