@@ -1,4 +1,5 @@
 from collections import deque
+
 class Solution:
     def nearestExit(self, maze: list[list[str]], entrance: list[int]) -> int:
         m = len(maze)
@@ -11,16 +12,16 @@ class Solution:
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
         while queue:
-            row, col, steps = queue.popleft()
+            r, c, steps = queue.popleft()
             for dr, dc in directions:
-                nr = row + dr
-                nc = col + dc
+                nr = r + dr
+                nc = c + dc
                 if (0 <= nr < m and 0 <= nc < n
-                        and (nr, nc) not in visited
-                        and maze[nr][nc] == '.'):
+                    and (nr, nc) not in visited
+                    and maze[nr][nc] == '.'):
                     if nr == 0 or nr == m - 1 or nc == 0 or nc == n - 1:
                         return steps + 1
                     visited.add((nr, nc))
                     queue.append((nr, nc, steps + 1))
 
-        return -1        
+        return -1
