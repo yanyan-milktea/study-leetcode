@@ -10,18 +10,18 @@ class Solution:
         visited = {beginWord}
 
         while queue:
-            word, length = queue.popleft()
+            word, count = queue.popleft()
             if word == endWord:
-                return length
+                return count
             
-            for i in range(len(word)):
+            for i in range(len(beginWord)):
                 for ch in "abcdefghijklmnopqrstuvwxyz":
-                    if ch == word[i]:
+                    if word[i] == ch:
                         continue
-                    nxt = word[:i] + ch + word[i + 1:]
+                    nxt = word[:i] + ch + word[i+1:]
                     if nxt not in visited and nxt in word_set:
                         visited.add(nxt)
-                        queue.append((nxt, length + 1))
+                        queue.append((nxt, count + 1))
 
         return 0
         
