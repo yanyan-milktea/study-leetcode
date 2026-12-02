@@ -13,14 +13,14 @@ class Solution:
             gene, steps = queue.popleft()
             if gene == endGene:
                 return steps
-
+            
             for i in range(8):
                 for ch in "ACGT":
                     if gene[i] == ch:
                         continue
-                    nxt = gene[:i] + ch + gene[i + 1:]
-                    if nxt in bank_set and nxt not in visited:
+                    nxt = gene[:i] + ch + gene[i+1:]
+                    if nxt not in visited and nxt in bank_set:
                         visited.add(nxt)
                         queue.append((nxt, steps + 1))
 
-        return -1       
+        return -1        
