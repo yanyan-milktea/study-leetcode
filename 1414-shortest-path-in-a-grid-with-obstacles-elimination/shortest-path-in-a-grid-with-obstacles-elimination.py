@@ -8,23 +8,25 @@ class Solution:
         if k >= m + n - 2:
             return m + n - 2
 
-        queue = deque([(0, 0, k, 0)]) # (row, col, remain, steps)
-        visited = {(0, 0, k)} # (row, col, remain)
+        queue = deque([(0, 0, k, 0)])
+        visited = {(0, 0, k)}
 
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
         while queue:
-            row, col, remain, steps = queue.popleft()
-            if row == m - 1 and col == n - 1 :
+            r, c, remain, steps = queue.popleft()
+            if r == m - 1 and c == n - 1:
                 return steps
-
+            
             for dr, dc in directions:
-                nr = row + dr
-                nc = col + dc
+                nr = r + dr
+                nc = c + dc
                 if (0 <= nr < m and 0 <= nc < n):
                     nk = remain - grid[nr][nc]
                     if (nk >= 0 and (nr, nc, nk) not in visited):
                         visited.add((nr, nc, nk))
                         queue.append((nr, nc, nk, steps + 1))
 
-        return -1     
+        return -1
+
+        
