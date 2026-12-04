@@ -6,8 +6,8 @@ class Solution:
         if endGene not in bank_set:
             return -1
 
-        queue = deque([(startGene, 0)])
         visited = {startGene}
+        queue = deque([(startGene, 0)])
 
         while queue:
             gene, steps = queue.popleft()
@@ -23,4 +23,5 @@ class Solution:
                         visited.add(nxt)
                         queue.append((nxt, steps + 1))
 
-        return -1        
+        return -1
+        
