@@ -5,7 +5,7 @@ class Solution:
         word_set = set(wordList)
         if endWord not in word_set:
             return 0
-
+        
         queue = deque([(beginWord, 1)])
         visited = {beginWord}
 
@@ -14,7 +14,7 @@ class Solution:
             if word == endWord:
                 return count
             
-            for i in range(len(beginWord)):
+            for i in range(len(endWord)):
                 for ch in "abcdefghijklmnopqrstuvwxyz":
                     if word[i] == ch:
                         continue
