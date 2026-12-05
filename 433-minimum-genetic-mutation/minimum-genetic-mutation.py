@@ -5,7 +5,7 @@ class Solution:
         bank_set = set(bank)
         if endGene not in bank_set:
             return -1
-
+        
         visited = {startGene}
         queue = deque([(startGene, 0)])
 
