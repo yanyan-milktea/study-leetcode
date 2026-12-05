@@ -5,6 +5,7 @@ class Solution:
         visited = set(deadends)
         if "0000" in visited:
             return -1
+        
         visited.add("0000")
         queue = deque([("0000", 0)])
 
@@ -17,15 +18,9 @@ class Solution:
                 for move in (1, -1):
                     digit = int(lock[i])
                     new_digit = (digit + move) % 10
-                    new_lock = lock[:i] + str(new_digit) + lock[i+1:]
-                    if new_lock not in visited:
-                        visited.add(new_lock)
-                        queue.append((new_lock, steps + 1))
+                    nxt = lock[:i] + str(new_digit) + lock[i+1:]
+                    if nxt not in visited:
+                        visited.add(nxt)
+                        queue.append((nxt, steps + 1))
 
         return -1
-
-
-        
-
-
-        
