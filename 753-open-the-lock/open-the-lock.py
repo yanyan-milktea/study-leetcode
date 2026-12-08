@@ -6,8 +6,8 @@ class Solution:
         if "0000" in visited:
             return -1
         
+        queue = deque([("0000", 0)]) # (lock, steps)
         visited.add("0000")
-        queue = deque([("0000", 0)])
 
         while queue:
             lock, steps = queue.popleft()
@@ -23,4 +23,4 @@ class Solution:
                         visited.add(nxt)
                         queue.append((nxt, steps + 1))
 
-        return -1
+        return -1        
