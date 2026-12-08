@@ -1,23 +1,23 @@
-from collections import defaultdict
 import heapq
+from collections import defaultdict
 
 class Solution:
     def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:
         graph = defaultdict(list)
-        for u, v, w in times:
-            graph[u].append((v, w))
-        
+        for u, nei, t in times:
+            graph[u].append((nei, t))
+
         heap = [(0, k)] # (time, node)
-        dist = {} # node : time
+        dist = {}
 
         while heap:
             time, node = heapq.heappop(heap)
             if node in dist:
                 continue
             dist[node] = time
-            for v, w in graph[node]:
-                if v not in dist:
-                    heapq.heappush(heap, (time + w, v))
+            for nei, t in graph[node]:
+                heapq.heappush(heap, (time + t, nei))
 
-        return max(dist.values()) if n == len(dist) else -1
+        return max(dist.values()) if len(dist) == n else -1
+
         
