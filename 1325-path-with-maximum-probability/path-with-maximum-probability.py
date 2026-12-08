@@ -7,21 +7,18 @@ class Solution:
         for (u, v), p in zip(edges, succProb):
             graph[u].append((v, p))
             graph[v].append((u, p))
-        
-        visited = set()
+
         heap = [(-1.0, start_node)]
+        visited = set()
 
         while heap:
             neg_prob, node = heapq.heappop(heap)
-            if node in visited:
-                continue
             if node == end_node:
                 return -neg_prob
+            if node in visited:
+                continue
             visited.add(node)
             for nei, p in graph[node]:
-                if nei not in visited:
-                    heapq.heappush(heap, (neg_prob * p, nei))
-        
-        return 0.0
+                heapq.heappush(heap, (neg_prob * p, nei))
 
-        
+        return 0
