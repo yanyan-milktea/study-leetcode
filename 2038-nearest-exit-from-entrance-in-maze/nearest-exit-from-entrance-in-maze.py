@@ -5,7 +5,7 @@ class Solution:
         m = len(maze)
         n = len(maze[0])
 
-        sr, sc = entrance
+        (sr, sc) = entrance
         queue = deque([(sr, sc, 0)])
         visited = {(sr, sc)}
 
@@ -17,11 +17,11 @@ class Solution:
                 nr = r + dr
                 nc = c + dc
                 if (0 <= nr < m and 0 <= nc < n
-                    and (nr, nc) not in visited
-                    and maze[nr][nc] == '.'):
+                    and maze[nr][nc] == '.'
+                    and (nr, nc) not in visited):
                     if nr == 0 or nr == m - 1 or nc == 0 or nc == n - 1:
                         return steps + 1
                     visited.add((nr, nc))
                     queue.append((nr, nc, steps + 1))
 
-        return -1
+        return -1        
