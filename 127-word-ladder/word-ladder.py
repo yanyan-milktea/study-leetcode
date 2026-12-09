@@ -14,14 +14,13 @@ class Solution:
             if word == endWord:
                 return count
             
-            for i in range(len(endWord)):
+            for i in range(len(beginWord)):
                 for ch in "abcdefghijklmnopqrstuvwxyz":
                     if word[i] == ch:
                         continue
                     nxt = word[:i] + ch + word[i+1:]
-                    if nxt not in visited and nxt in word_set:
+                    if nxt in word_set and nxt not in visited:
                         visited.add(nxt)
                         queue.append((nxt, count + 1))
 
         return 0
-        
