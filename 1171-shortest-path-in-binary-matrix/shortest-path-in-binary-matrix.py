@@ -3,7 +3,7 @@ from collections import deque
 class Solution:
     def shortestPathBinaryMatrix(self, grid: list[list[int]]) -> int:
         n = len(grid)
-        if grid[0][0] == 1 or grid[n-1][n-1] == 1:
+        if grid[0][0] == 1 or grid[n - 1][n - 1] == 1:
             return -1
         
         queue = deque([(0, 0, 1)]) # (r, c, cells)
@@ -19,9 +19,11 @@ class Solution:
             for dr, dc in directions:
                 nr = r + dr
                 nc = c + dc
-                if (0 <= nr < n and 0 <= nc < n and (nr, nc) not in visited and grid[nr][nc] == 0):
+                if (0 <= nr < n and 0 <= nc < n
+                    and (nr, nc) not in visited
+                    and grid[nr][nc] == 0):
                     visited.add((nr, nc))
                     queue.append((nr, nc, cells + 1))
 
-        return -1
+        return -1 
         
