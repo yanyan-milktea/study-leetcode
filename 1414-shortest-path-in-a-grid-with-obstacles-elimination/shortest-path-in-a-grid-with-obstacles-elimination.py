@@ -4,7 +4,7 @@ class Solution:
     def shortestPath(self, grid: list[list[int]], k: int) -> int:
         m = len(grid)
         n = len(grid[0])
-
+        
         if k >= m + n - 2:
             return m + n - 2
 
@@ -17,6 +17,7 @@ class Solution:
             r, c, steps, k = queue.popleft()
             if r == m - 1 and c == n - 1:
                 return steps
+            
             for dr, dc in directions:
                 nr = r + dr
                 nc = c + dc
@@ -24,6 +25,6 @@ class Solution:
                     nk = k - grid[nr][nc]
                     if nk >= 0 and (nr, nc, nk) not in visited:
                         visited.add((nr, nc, nk))
-                        queue.append((nr, nc, steps + 1, nk))
+                        queue.append((nr, nc, steps + 1, nk))        
 
         return -1
