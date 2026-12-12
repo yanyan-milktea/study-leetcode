@@ -5,8 +5,8 @@ class Solution:
         m = len(grid)
         n = len(grid[0])
 
-        fresh = 0
         queue = deque()
+        fresh = 0
 
         for r in range(m):
             for c in range(n):
@@ -15,12 +15,9 @@ class Solution:
                 elif grid[r][c] == 1:
                     fresh += 1
 
-        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
-        
-        if fresh == 0:
-            return 0
-
         minutes = 0
+
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
         while queue and fresh > 0:
             for _ in range(len(queue)):
@@ -37,5 +34,5 @@ class Solution:
 
         return minutes if fresh == 0 else -1
 
-        
+
         
