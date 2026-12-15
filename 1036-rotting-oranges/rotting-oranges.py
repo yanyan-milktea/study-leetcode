@@ -1,5 +1,4 @@
 from collections import deque
-
 class Solution:
     def orangesRotting(self, grid: list[list[int]]) -> int:
         m = len(grid)
@@ -16,7 +15,7 @@ class Solution:
                     fresh += 1
 
         minutes = 0
-
+        
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
         while queue and fresh > 0:
@@ -25,14 +24,11 @@ class Solution:
                 for dr, dc in directions:
                     nr = r + dr
                     nc = c + dc
-                    if (0 <= nr < m and 0 <= nc < n
-                        and grid[nr][nc] == 1):
+                    if (0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 1):
                         grid[nr][nc] = 2
-                        fresh -= 1
                         queue.append((nr, nc))
+                        fresh -= 1
             minutes += 1
 
         return minutes if fresh == 0 else -1
-
-
         
