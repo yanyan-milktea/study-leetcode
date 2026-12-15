@@ -6,9 +6,9 @@ class Solution:
         graph = defaultdict(list)
         for u, nei, t in times:
             graph[u].append((nei, t))
-
+        
         heap = [(0, k)] # (time, node)
-        dist = {}
+        dist = {} # (node : time)
 
         while heap:
             time, node = heapq.heappop(heap)
@@ -19,5 +19,7 @@ class Solution:
                 heapq.heappush(heap, (time + t, nei))
 
         return max(dist.values()) if len(dist) == n else -1
+
+
 
         
