@@ -1,1 +1,1 @@
-<h2>two-sum Notes</h2><hr>[ Time taken: 3m 41s ]
+<h2>two-sum Notes</h2><hr>[ Time taken: 1m 50s ]
