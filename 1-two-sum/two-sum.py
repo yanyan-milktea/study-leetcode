@@ -1,10 +1,10 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
         hashmap = {} # num : index
 
-        for i, num in enumerate(nums):
-            complement = target - num
+        for i in range(len(nums)):
+            complement = target - nums[i]
             if complement in hashmap:
                 return [i, hashmap[complement]]
-            hashmap[num] = i
+            hashmap[nums[i]] = i
         
