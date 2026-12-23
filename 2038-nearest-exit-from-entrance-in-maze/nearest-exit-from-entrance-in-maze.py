@@ -5,7 +5,7 @@ class Solution:
         m = len(maze)
         n = len(maze[0])
 
-        (sr, sc) = entrance
+        sr, sc = entrance
         queue = deque([(sr, sc, 0)])
         visited = {(sr, sc)}
 
@@ -24,5 +24,5 @@ class Solution:
                     visited.add((nr, nc))
                     queue.append((nr, nc, steps + 1))
 
-        return -1
-        
+        return -1 
+
